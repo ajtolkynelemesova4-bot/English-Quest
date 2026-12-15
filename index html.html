@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6c63ff">
+<title>English Quest — учим английский играя</title>
+<style>
+:root{--ink:#25304a;--muted:#66718b;--purple:#6c63ff;--pink:#ff79a8;--yellow:#ffd76a;--mint:#74dfc1;--paper:#fff;--bg:#f4f5ff}
+*{box-sizing:border-box}body{margin:0;font-family: "Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#f6f2ff,#eafaff);min-height:100vh}
+header{padding:22px max(20px,calc((100% - 1100px)/2));background:#fff9;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;backdrop-filter:blur(8px)}
+.logo{font-size:25px;font-weight:900;color:var(--purple)}.logo span{color:var(--pink)}
+.progress{font-weight:800;background:#fff;border-radius:30px;padding:10px 16px;box-shadow:0 5px 18px #34306b12}
+main{max-width:1100px;margin:auto;padding:24px 18px 60px}
+.hero{background:linear-gradient(115deg,#756bff,#a28bff);color:white;border-radius:28px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 14px 35px #756bff35}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px}.hero p{font-size:17px;line-height:1.5;margin:0;max-width:580px}.mascot{font-size:76px;filter:drop-shadow(0 8px 5px #342b5533)}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}.tab{border:0;background:white;color:var(--ink);padding:12px 17px;border-radius:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 15px #34306b0d}.tab.active{background:var(--yellow);transform:translateY(-2px)}
+.panel{background:white;border-radius:24px;padding:24px;box-shadow:0 8px 30px #34306b0d;margin-bottom:18px}.panel h2{margin:0 0 8px;font-size:26px}.sub{color:var(--muted);margin:0 0 20px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.tile{background:#f7f6ff;border:2px solid #efedff;border-radius:20px;padding:17px}.tile h3{margin:0 0 8px}.tile p{margin:5px 0;color:var(--muted);line-height:1.45}
+button{font:inherit}.speak{border:0;background:#e9e7ff;color:#5148d8;border-radius:13px;padding:9px 12px;font-weight:800;cursor:pointer;margin-top:8px}.speak:hover,.tab:hover,.action:hover{filter:brightness(.97);transform:translateY(-1px)}
+.bigword{font-size:25px;font-weight:900;color:#5148d8}.translation{font-size:15px;color:var(--muted)}
+.lesson{border-left:5px solid var(--mint);background:#f2fffb;padding:15px 17px;border-radius:13px;margin:12px 0;line-height:1.6}
+.example{background:#fff8e7;border-radius:14px;padding:13px;margin-top:10px}
+.action{border:0;border-radius:15px;background:var(--purple);color:white;font-weight:900;padding:12px 18px;cursor:pointer}
+.secondary{background:#eef0ff;color:#5148d8}.question{font-size:21px;font-weight:900;margin:12px 0}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.choice{border:2px solid #e6e5f5;background:#fff;border-radius:13px;padding:11px 15px;cursor:pointer;font-weight:800}.choice.selected{border-color:var(--purple);background:#f0efff}
+.feedback{font-weight:800;min-height:28px;margin:12px 0}.good{color:#159b72}.bad{color:#d65c72}
+.wordbank{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.word{background:#fff0f6;border:2px solid #ffd6e5;padding:10px 13px;border-radius:13px;font-weight:900;cursor:pointer}.answerline{min-height:52px;border:2px dashed #c8c5f2;border-radius:14px;padding:8px;display:flex;gap:7px;flex-wrap:wrap}
+select{padding:11px;border-radius:12px;border:2px solid #e5e3f5;font:inherit}.footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.hidden{display:none}.tiny{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.hero{padding:22px}.mascot{font-size:55px}.panel{padding:18px}.tabs{gap:6px}.tab{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header><div class="logo">⭐ English <span>Quest</span></div><div class="progress">🏆 Мои звёзды: <b id="stars">0</b></div></header>
+<main>
+<section class="hero"><div><h1>Английский — это игра!</h1><p>Учись понемногу каждый день: слушай слова, собирай предложения, проходи задания и открывай новые звёзды.</p></div><div class="mascot">🦊</div></section>
+<nav class="tabs" aria-label="Разделы">
+<button class="tab active" data-tab="start">🏡 Главная</button><button class="tab" data-tab="words">📚 Слова</button><button class="tab" data-tab="phrases">💬 Фразы</button><button class="tab" data-tab="grammar">🧩 Грамматика</button><button class="tab" data-tab="games">🎮 Игры</button>
+</nav>
+<section id="start" class="section">
+<div class="panel"><h2>Привет, юный исследователь! 👋</h2><p class="sub">Выбери занятие. Лучше заниматься по 10–15 минут, а затем сделать перерыв.</p>
+<div class="grid">
+<div class="tile"><h3>📚 Новые слова</h3><p>Запоминай слова по темам и слушай произношение.</p><button class="speak" onclick="showTab('words')">Начать</button></div>
+<div class="tile"><h3>💬 Разговорник</h3><p>Полезные фразы для общения каждый день.</p><button class="speak" onclick="showTab('phrases')">Открыть</button></div>
+<div class="tile"><h3>🧩 Правила</h3><p>Пойми, как строить предложения и использовать времена.</p><button class="speak" onclick="showTab('grammar')">Учиться</button></div>
+<div class="tile"><h3>🎮 Мини-игры</h3><p>Проверь себя в весёлых заданиях.</p><button class="speak" onclick="showTab('games')">Играть</button></div>
+</div></div>
+<div class="panel"><h2>🌈 План на сегодня</h2><div class="lesson">1. Выучи 5 новых слов.</div><div class="lesson">2. Послушай и повтори 3 фразы.</div><div class="lesson">3. Пройди одну мини-игру.</div><p class="tiny">Совет для родителей: занимайтесь рядом с ребёнком, помогайте повторять слова вслух и хвалите за старание.</p></div>
+</section>
+<section id="words" class="section hidden"><div class="panel"><h2>📚 Словарик</h2><p class="sub">Нажми на 🔊, чтобы услышать английское слово.</p><label for="topic">Тема: </label> <select id="topic" onchange="renderWords()"><option value="all">Все слова</option><option value="family">Семья</option><option value="home">Дом</option><option value="food">Еда</option><option value="animals">Животные</option><option value="school">Школа</option><option value="actions">Действия</option></select><div class="grid" id="wordGrid" style="margin-top:18px"></div></div></section>
+<section id="phrases" class="section hidden"><div class="panel"><h2>💬 Говорим по-английски</h2><p class="sub">Это фразы, которые часто встречаются в повседневном общении.</p><div class="grid" id="phraseGrid"></div></div></section>
+<section id="grammar" class="section hidden"><div class="panel"><h2>🧩 Как строить предложения</h2><p class="sub">В английском языке порядок слов обычно очень важен.</p>
+<div class="lesson"><b>Простая схема:</b> КТО + ДЕЙСТВИЕ + ЧТО/ГДЕ.<br><b>I</b> (я) + <b>like</b> (люблю) + <b>apples</b> (яблоки).</div>
+<div class="example"><b>I like apples.</b> — Я люблю яблоки. <button class="speak" onclick="say('I like apples.')">🔊 Слушать</button></div>
+<div class="example"><b>She plays football.</b> — Она играет в футбол. <button class="speak" onclick="say('She plays football.')">🔊 Слушать</button></div>
+<h3>Три полезных времени</h3>
+<div class="tile"><h3>☀️ Present Simple — обычно, каждый день</h3><p>Говорим о привычках и фактах. Для I/you/we/they используем обычный глагол. Для he/she/it часто добавляем -s.</p><b>I play.</b> — Я играю.<br><b>He plays.</b> — Он играет.<button class="speak" onclick="say('I play. He plays.')">🔊 Слушать примеры</button></div>
+<div class="tile" style="margin-top:12px"><h3>🌊 Present Continuous — прямо сейчас</h3><p>am / is / are + глагол с окончанием -ing.</p><b>I am reading.</b> — Я сейчас читаю.<br><b>They are playing.</b> — Они сейчас играют.<button class="speak" onclick="say('I am reading. They are playing.')">🔊 Слушать примеры</button></div>
+<div class="tile" style="margin-top:12px"><h3>⏳ Past Simple — уже было</h3><p>Говорим о завершённом действии в прошлом. У многих глаголов добавляется -ed, но есть и особые формы.</p><b>I played yesterday.</b> — Я играл вчера.<br><b>I went to school.</b> — Я ходил в школу.<button class="speak" onclick="say('I played yesterday. I went to school.')">🔊 Слушать примеры</button></div>
+<div class="lesson"><b>Как задать простой вопрос?</b><br>Do you like cats? — Ты любишь кошек?<br>Are you happy? — Ты счастлив(а)?<br><b>Как сказать «не»?</b><br>I do not like milk. — Я не люблю молоко.</div>
+<p class="tiny">Не нужно учить всё сразу. Начни с Present Simple и коротких предложений.</p></div></section>
+<section id="games" class="section hidden"><div class="panel"><h2>🎮 Игровая площадка</h2><p class="sub">Выбери игру и заработай звёзды!</p><div class="choices"><button class="action" onclick="newQuiz()">🧠 Угадай перевод</button><button class="action secondary" onclick="newBuild()">🧱 Собери предложение</button></div><div id="gameArea"><p>Готов? Нажми на одну из игр выше.</p></div></div></section>
+<div class="footer">⭐ English Quest · Учимся с интересом, шаг за шагом!</div>
+</main>
+<script>
+const words=[
+['mother','мама','family'],['father','папа','family'],['sister','сестра','family'],['brother','брат','family'],['grandmother','бабушка','family'],
+['house','дом','home'],['room','комната','home'],['door','дверь','home'],['window','окно','home'],['bed','кровать','home'],
+['apple','яблоко','food'],['bread','хлеб','food'],['milk','молоко','food'],['water','вода','food'],['cheese','сыр','food'],
+['cat','кошка','animals'],['dog','собака','animals'],['bird','птица','animals'],['rabbit','кролик','animals'],['horse','лошадь','animals'],
+['book','книга','school'],['pencil','карандаш','school'],['teacher','учитель','school'],['school','школа','school'],['friend','друг','school'],
+['run','бегать','actions'],['read','читать','actions'],['play','играть','actions'],['eat','есть','actions'],['sleep','спать','actions']];
+const phrases=[['Hello!','Привет!'],['Good morning!','Доброе утро!'],['How are you?','Как дела?'],['I am fine, thank you.','У меня всё хорошо, спасибо.'],['What is your name?','Как тебя зовут?'],['My name is ...','Меня зовут ...'],['Please.','Пожалуйста.'],['Thank you!','Спасибо!'],['You are welcome.','Не за что.'],['I don’t understand.','Я не понимаю.'],['Can you help me?','Ты можешь мне помочь?'],['I am hungry.','Я голоден / голодна.'],['Let’s play!','Давай играть!'],['See you later!','До встречи!']];
+function say(t){if(!('speechSynthesis'in window)){alert('В этом браузере озвучка не поддерживается. Попробуй открыть сайт в Chrome.');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang==='en-US')||vs.find(x=>x.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='words')renderWords()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function renderWords(){let topic=document.getElementById('topic').value;let list=words.filter(w=>topic==='all'||w[2]===topic);document.getElementById('wordGrid').innerHTML=list.map(w=>`<div class="tile"><div class="bigword">${w[0]}</div><div class="translation">${w[1]}</div><button class="speak" onclick="say('${w[0]}')">🔊 Послушать</button></div>`).join('')}
+document.getElementById('phraseGrid').innerHTML=phrases.map(p=>`<div class="tile"><h3>${p[0]}</h3><p>${p[1]}</p><button class="speak" onclick="say(${JSON.stringify(p[0])})">🔊 Послушать</button></div>`).join('');
+let stars=Number(localStorage.getItem('englishQuestStars')||0);function updateStars(){document.getElementById('stars').textContent=stars;localStorage.setItem('englishQuestStars',stars)}updateStars();
+const quizItems=[['cat','кошка',['собака','кошка','птица']],['apple','яблоко',['хлеб','яблоко','сыр']],['book','книга',['книга','окно','дверь']],['mother','мама',['папа','брат','мама']],['water','вода',['молоко','вода','сок']],['run','бегать',['спать','читать','бегать']],['friend','друг',['учитель','друг','сестра']]];
+function newQuiz(){let q=quizItems[Math.floor(Math.random()*quizItems.length)];document.getElementById('gameArea').innerHTML=`<div class="question">Что означает слово <span style="color:#6259eb">${q[0]}</span>?</div><button class="speak" onclick="say('${q[0]}')">🔊 Послушать слово</button><div class="choices">${q[2].map(a=>`<button class="choice" onclick="checkQuiz(this,'${a}','${q[1]}')">${a}</button>`).join('')}</div><div class="feedback" id="feedback"></div><button class="action secondary" onclick="newQuiz()">Следующее слово ↗</button>`}
+function checkQuiz(el,a,correct){let f=document.getElementById('feedback');if(a===correct){f.textContent='Молодец! Правильно! ⭐';f.className='feedback good';stars++;updateStars();document.querySelectorAll('.choice').forEach(b=>b.disabled=true)}else{f.textContent='Почти! Попробуй ещё раз 😊';f.className='feedback bad'}}
+const builds=[{parts:['I','like','cats.'],mix:['cats.','I','like'],translation:'Я люблю кошек.'},{parts:['She','plays','football.'],mix:['football.','plays','She'],translation:'Она играет в футбол.'},{parts:['We','read','books.'],mix:['read','books.','We'],translation:'Мы читаем книги.'},{parts:['He','eats','an apple.'],mix:['an apple.','He','eats'],translation:'Он ест яблоко.'}];
+function newBuild(){let b=builds[Math.floor(Math.random()*builds.length)],selected=[];let area=document.getElementById('gameArea');area.innerHTML=`<div class="question">Собери предложение:</div><div class="tiny">Перевод: ${b.translation}</div><div class="answerline" id="answerline"></div><div class="wordbank" id="wordbank">${b.mix.map((w,i)=>`<button class="word" data-word="${w}" onclick="pickWord(this)">${w}</button>`).join('')}</div><div class="feedback" id="feedback"></div><button class="action" onclick="checkBuild('${b.parts.join('|')}')">Проверить</button> <button class="action secondary" onclick="newBuild()">Другое задание</button>`;window.currentBuild=selected}
+function pickWord(btn){if(btn.disabled)return;btn.disabled=true;window.currentBuild.push(btn.dataset.word);let s=document.createElement('button');s.className='word';s.textContent=btn.dataset.word;s.onclick=()=>{let i=window.currentBuild.indexOf(btn.dataset.word);if(i>=0)window.currentBuild.splice(i,1);btn.disabled=false;s.remove()};document.getElementById('answerline').appendChild(s)}
+function checkBuild(correct){let answer=window.currentBuild.join('|');let f=document.getElementById('feedback');if(answer===correct){f.textContent='Отлично! Предложение составлено верно! ⭐';f.className='feedback good';stars++;updateStars();say(correct.replaceAll('|',' '))}else{f.textContent='Проверь порядок слов и попробуй ещё раз.';f.className='feedback bad'}}
+renderWords();
+</script>
+</body></html>
